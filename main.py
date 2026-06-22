@@ -48,7 +48,7 @@ def summarize(start_date,end_date,category=None):
     with sqlite3.connect(DB_PATH) as c:
         query=(
             """
-            SELECT category,SUM(amout) AS total_amout
+            SELECT category,SUM(amount) AS total_amout
             FROM expenses
             WHERE date BETWEEN ? AND ?
                 
@@ -59,14 +59,14 @@ def summarize(start_date,end_date,category=None):
             query+="AND category =?"
             params.append(category)
 
-        query+="GROP BY category ORDER BY category ASC"
+        query+="GROUP BY category ORDER BY category ASC"
         cur = c.execute("SELECT id, date, amount, category, subcategory, note FROM expenses WHERE date BETWEEn ? AND ? ORDER BY id ASC",(start_date,end_date))
         cols = [d[0] for d in cur.description]
         return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 if __name__ == "__main__":
     mcp.run(
-        transport="streamable-http",
-        host="127.0.0.1",
-        port=8000
-    )
+    transport="streamable-http",
+    host="0.0.0.0",
+    port=8000
+)
